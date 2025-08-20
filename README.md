@@ -1,98 +1,213 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# Goals API - NestJS DDD & Hexagonal Architecture
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Una API REST construida con NestJS siguiendo los principios de Domain-Driven Design (DDD) y Arquitectura Hexagonal para el control de objetivos/metas (goals) personales.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+## 🎯 Descripción del Proyecto
 
-## Description
+Esta aplicación permite a los usuarios:
+- Registrar y autenticar usuarios
+- Crear tipos de objetivos (press banca, sentadillas, etc.)
+- Crear objetivos específicos con metas
+- Registrar progreso diario (kg levantados, repeticiones, etc.)
+- Consultar récords personales y progreso histórico
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## 🏗️ Arquitectura
 
-## Project setup
+### Domain-Driven Design (DDD)
+- **Entidades**: User, GoalType, Goal
+- **Value Objects**: UniqueId, Email
+- **Repositorios**: Interfaces en el dominio, implementaciones en infraestructura
+- **Casos de Uso**: Lógica de aplicación separada del dominio
 
+### Arquitectura Hexagonal
+- **Dominio**: Entidades y lógica de negocio pura
+- **Aplicación**: Casos de uso y orquestación
+- **Infraestructura**: TypeORM, Controllers, DTOs
+
+## 🛠️ Tecnologías
+
+- **NestJS** - Framework backend
+- **TypeScript** - Lenguaje principal
+- **PostgreSQL** - Base de datos
+- **TypeORM** - ORM
+- **Docker** - Containerización
+- **class-validator** - Validación de DTOs
+- **bcrypt** - Hash de contraseñas
+
+## 🚀 Instalación y Uso
+
+### Prerequisitos
+- Node.js 18+
+- Docker y Docker Compose
+- Yarn
+
+### 1. Instalación de dependencias
 ```bash
-$ yarn install
+yarn install
 ```
 
-## Compile and run the project
-
+### 2. Levantar la base de datos con Docker
 ```bash
-# development
-$ yarn run start
-
-# watch mode
-$ yarn run start:dev
-
-# production mode
-$ yarn run start:prod
+docker-compose up postgres -d
 ```
 
-## Run tests
-
+### 3. Ejecutar la aplicación
 ```bash
-# unit tests
-$ yarn run test
+# Desarrollo
+yarn start:dev
 
-# e2e tests
-$ yarn run test:e2e
-
-# test coverage
-$ yarn run test:cov
+# Producción
+yarn build
+yarn start:prod
 ```
 
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
-
+### 4. Levantar todo el stack con Docker
 ```bash
-$ yarn install -g @nestjs/mau
-$ mau deploy
+docker-compose up -d
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+## 📊 Base de Datos
 
-## Resources
+### Esquema de tablas:
+- **users**: id, username, email, password, created_at, updated_at
+- **goal_types**: id, name, user_id, created_at, updated_at
+- **goals**: id, name, description, user_id, goal_type_id, target_value, unit, progress_records (JSONB), created_at, updated_at
 
-Check out a few resources that may come in handy when working with NestJS:
+### Relaciones:
+- User (1) → (N) GoalType
+- User (1) → (N) Goal
+- GoalType (1) → (N) Goal
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+## 🔗 API Endpoints
 
-## Support
+### Autenticación
+```bash
+# Registrar usuario
+POST /auth/register
+{
+  "username": "usuario123",
+  "email": "user@email.com",
+  "password": "password123"
+}
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+# Login
+POST /auth/login
+{
+  "email": "user@email.com", 
+  "password": "password123"
+}
 
-## Stay in touch
+# Test
+GET /auth/test
+```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+### Tipos de Goals
+```bash
+# Crear tipo de goal
+POST /goal-types
+{
+  "name": "Press Banca"
+}
 
-## License
+# Test
+GET /goal-types/test
+```
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+### Goals
+```bash
+# Crear goal (módulo disponible, falta controller)
+# POST /goals
+# {
+#   "name": "Press Banca Personal",
+#   "description": "Mejorar mi press banca",
+#   "goalTypeId": "uuid-del-tipo",
+#   "targetValue": 100,
+#   "unit": "kg"
+# }
+
+# Añadir progreso (módulo disponible, falta controller)
+# POST /goals/:id/progress
+# {
+#   "value": 85,
+#   "notes": "Buena sesión"
+# }
+```
+
+## 🗂️ Estructura del Proyecto
+
+```
+src/
+├── shared/                          # Código compartido
+│   ├── domain/
+│   │   ├── aggregate-root.ts       # Clase base para agregados
+│   │   └── value-objects/          # Value objects compartidos
+│   └── constants/                  # Tokens de inyección
+├── modules/
+│   ├── user/                       # Módulo de usuarios
+│   │   ├── domain/
+│   │   │   ├── entities/          # Entidad User
+│   │   │   └── repositories/      # Interface UserRepository
+│   │   ├── application/
+│   │   │   └── use-cases/         # RegisterUser, AuthenticateUser
+│   │   └── infrastructure/
+│   │       ├── http/              # Controller y DTOs
+│   │       └── persistence/       # TypeORM entities y repos
+│   ├── goal-type/                  # Módulo de tipos de goals
+│   └── goal/                       # Módulo de goals
+└── config/                         # Configuración de DB
+```
+
+## 🐳 Docker
+
+### docker-compose.yml incluye:
+- **PostgreSQL**: Base de datos principal
+- **NestJS App**: API backend
+
+### Variables de entorno:
+- `DATABASE_HOST=postgres`
+- `DATABASE_PORT=5432`
+- `DATABASE_NAME=goals_db`
+- `DATABASE_USER=goals_user`
+- `DATABASE_PASSWORD=goals_password`
+- `JWT_SECRET=your-super-secret-jwt-key`
+
+## 🧪 Testing
+
+```bash
+# Tests unitarios
+yarn test
+
+# Tests e2e
+yarn test:e2e
+
+# Coverage
+yarn test:cov
+```
+
+## 📈 Ejemplo de Uso
+
+1. **Registrar usuario**
+2. **Crear tipo "Press Banca"**
+3. **Crear goal "Mejorar Press Banca" con meta de 100kg**
+4. **Registrar progreso diario**: 70kg, 75kg, 80kg...
+5. **Consultar récord personal y progreso**
+
+## 🎨 Extensiones Futuras
+
+- [ ] Autenticación JWT completa
+- [ ] Controllers para Goals
+- [ ] Filtros por tipos de goals  
+- [ ] Estadísticas y gráficos
+- [ ] Frontend en Angular
+- [ ] Tests unitarios y e2e
+- [ ] Validaciones de negocio adicionales
+- [ ] API documentation con Swagger
+
+## 🤝 Principios Seguidos
+
+- **Single Responsibility**: Cada clase tiene una responsabilidad
+- **Repository Pattern**: Separación entre dominio e infraestructura
+- **Dependency Injection**: Usando tokens para desacoplar
+- **Clean Architecture**: Capas bien definidas
+- **Value Objects**: Para encapsular validaciones
+- **Aggregate Root**: Para mantener consistencia

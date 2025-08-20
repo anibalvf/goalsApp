@@ -1,0 +1,3 @@
+export const USER_REPOSITORY = Symbol('USER_REPOSITORY');
+export const GOAL_TYPE_REPOSITORY = Symbol('GOAL_TYPE_REPOSITORY');
+export const GOAL_REPOSITORY = Symbol('GOAL_REPOSITORY'); 
